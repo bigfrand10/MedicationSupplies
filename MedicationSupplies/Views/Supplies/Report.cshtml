@@ -1,0 +1,36 @@
+﻿@model MedicationSupplies.Models.DeployedItem
+
+@{
+    ViewData["Title"] = "Report Device Status";
+}
+
+<div class="tron-container">
+    <h2 class="tron-header">SYSTEM.LOG // DEACTIVATE_DEVICE</h2>
+    <p style="color: #ff9900; text-align: center;">Log status for @Model.ItemName (SN: @Model.SerialNumber)</p>
+
+    <form asp-action="Report" class="tron-form">
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="form-group" style="flex-direction: row; align-items: center; gap: 15px;">
+            <label style="margin: 0;">DID DEVICE LAST FULL LIFETIME?</label>
+            <input type="checkbox" name="LastedFullLife" value="true" style="width: 20px; height: 20px; accent-color: #00f3ff;" />
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+            <label>CGM_ACCURACY_NOTES (Optional)</label>
+            <input type="text" name="CgmAccuracyNotes" class="tron-input" autocomplete="off" placeholder="E.g., Consistently 10 points higher than fingerstick..." />
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+            <label>TOTAL_INSULIN_USED (Optional)</label>
+            <input type="number" step="0.1" name="TotalInsulinUsed" class="tron-input" placeholder="Units (e.g., 145.5)" />
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+            <label>ERROR_MESSAGE / FAILURE_REASON (Optional)</label>
+            <textarea name="ErrorMessage" class="tron-input" rows="4" placeholder="E.g., Sensor error, adhesive failure, bent cannula..."></textarea>
+        </div>
+
+        <button type="submit" class="tron-btn" style="border-color: #ff003c; color: #ff003c;">SUBMIT LOG & DEACTIVATE</button>
+    </form>
+</div>

@@ -1,0 +1,36 @@
+﻿@model IEnumerable<MedicationSupplies.Models.MedicalSupply>
+
+@{
+    ViewData["Title"] = "Supply Inventory";
+}
+
+<div class="tron-container">
+    <h1 class="tron-header">SYSTEM.INVENTORY // MEDICAL_SUPPLIES</h1>
+
+    <table class="tron-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Unit</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.Category</td>
+                    <td class="quantity">@item.Quantity</td>
+                    <td>@item.Unit</td>
+                    <td>
+                        <a asp-action="Deploy" asp-route-id="@item.Id" class="tron-btn" style="padding: 5px 10px; font-size: 0.8em;">USE ITEM</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

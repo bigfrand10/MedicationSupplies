@@ -1,0 +1,51 @@
+﻿@model IEnumerable<MedicationSupplies.Models.DeployedItem>
+
+@{
+    ViewData["Title"] = "Device History";
+}
+
+<div class="tron-container">
+    <h1 class="tron-header">SYSTEM.ARCHIVE // DEVICE_HISTORY</h1>
+
+    <table class="tron-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Lot / Serial</th>
+                <th>Inserted</th>
+                <th>Full Life?</th>
+                <th>Error Log</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var rowColor = (item.LastedFullLife == false) ? "#ff003c" : "#00f3ff";
+
+                <tr style="color: @rowColor;">
+                    <td>@item.ItemName</td>
+                    <td>
+                        Lot: @(string.IsNullOrEmpty(item.LotNumber) ? "N/A" : item.LotNumber)<br />
+                        SN: @(string.IsNullOrEmpty(item.SerialNumber) ? "N/A" : item.SerialNumber)
+                    </td>
+                    <td>@(item.DateInserted?.ToString("MM/dd/yyyy") ?? "N/A")</td>
+                    <td>
+                        @if (item.LastedFullLife == true)
+                        {
+                            <span style="color: #00ff00; text-shadow: 0 0 5px #00ff00;">YES</span>
+                        }
+                        else if (item.LastedFullLife == false)
+                        {
+                            <span style="color: #ff003c; text-shadow: 0 0 5px #ff003c;">NO</span>
+                        }
+                        else
+                        {
+                            <span>UNKNOWN</span>
+                        }
+                    </td>
+                    <td>@(string.IsNullOrEmpty(item.ErrorMessage) ? "SYSTEM_NOMINAL" : item.ErrorMessage)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

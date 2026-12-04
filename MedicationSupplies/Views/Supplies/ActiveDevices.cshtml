@@ -1,0 +1,35 @@
+﻿@model IEnumerable<MedicationSupplies.Models.DeployedItem>
+
+@{
+    ViewData["Title"] = "Active Devices";
+}
+
+<div class="tron-container">
+    <h1 class="tron-header">SYSTEM.STATUS // ACTIVE_DEVICES</h1>
+
+    <table class="tron-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Serial / Transmitter ID</th>
+                <th>Inserted</th>
+                <th>Expiration</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ItemName</td>
+                    <td>@item.SerialNumber</td>
+                    <td>@(item.DateInserted?.ToString("MM/dd/yyyy") ?? "N/A")</td>
+                    <td>@(item.ExpirationDate?.ToString("MM/dd/yyyy") ?? "N/A")</td>
+                    <td>
+                        <a asp-action="Report" asp-route-id="@item.Id" class="tron-btn" style="border-color: #ff003c; color: #ff003c; padding: 5px 10px; font-size: 0.8em;">REMOVE / REPORT</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

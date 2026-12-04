@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MedicationSupplies</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MedicationSupplies.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="tron-navbar">
+            <div class="nav-container">
+                <a class="nav-brand" asp-area="" asp-controller="Home" asp-action="Index">SYSTEM.CORE</a>
+                <ul class="nav-links">
+                    <li>
+                        <a class="tron-nav-link" asp-controller="Home" asp-action="Index">HOME</a>
+                    </li>
+                    <li>
+                        <a class="tron-nav-link" asp-controller="Supplies" asp-action="Index">INVENTORY_DATA</a>
+                    </li>
+                    <li>
+                        <a class="tron-nav-link" asp-controller="Supplies" asp-action="Create">ADD_SUPPLY</a>
+                    </li>
+                    <li>
+                        <a class="tron-nav-link" asp-controller="Supplies" asp-action="ActiveDevices">ACTIVE_DEVICES</a>
+                    </li>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li>
+                            <a class="tron-nav-link" asp-controller="Supplies" asp-action="History">ARCHIVE_LOG</a>
+                        </li>
+                    }
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li>
+                            <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post" style="display:inline;">
+                                <button type="submit" class="tron-nav-link" style="background: none; border: none; cursor: pointer;">DISCONNECT</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li>
+                            <a class="tron-nav-link" asp-area="Identity" asp-page="/Account/Login">LOGIN</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - MedicationSupplies - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

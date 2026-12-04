@@ -1,0 +1,35 @@
+﻿@model MedicationSupplies.Models.MedicalSupply
+
+@{
+    ViewData["Title"] = "Add Supply";
+}
+
+<div class="tron-container">
+    <h2 class="tron-header">INPUT // NEW_MEDICAL_SUPPLY</h2>
+
+    <form asp-action="Create" class="tron-form">
+        <div class="form-group">
+            <label asp-for="Name">ITEM_NAME</label>
+            <input asp-for="Name" class="tron-input" autocomplete="off" />
+            <span asp-validation-for="Name" style="color: #ff003c; text-shadow: 0 0 5px #ff003c; font-size: 0.9em; margin-top: 5px;"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Category">CATEGORY</label>
+            <input asp-for="Category" class="tron-input" autocomplete="off" />
+            <span asp-validation-for="Category" style="color: #ff003c; text-shadow: 0 0 5px #ff003c; font-size: 0.9em; margin-top: 5px;"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Quantity">QUANTITY</label>
+            <input asp-for="Quantity" class="tron-input" type="number" />
+        </div>
+        <div class="form-group">
+            <label asp-for="Unit">UNIT_TYPE</label>
+            <input asp-for="Unit" class="tron-input" autocomplete="off" />
+        </div>
+        <button type="submit" class="tron-btn">EXECUTE // SAVE</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

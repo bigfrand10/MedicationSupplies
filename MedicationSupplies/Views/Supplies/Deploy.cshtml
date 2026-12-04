@@ -1,0 +1,48 @@
+﻿@model MedicationSupplies.Models.DeployedItem
+
+@{
+    ViewData["Title"] = "Deploy Item";
+}
+
+<div class="tron-container">
+    <h2 class="tron-header">SYSTEM.DEPLOY // @ViewBag.SupplyName</h2>
+    <form asp-action="Deploy" method="post">
+        <div asp-validation-summary="All" style="color: #ff003c; border: 1px solid #ff003c; padding: 10px; margin-bottom: 20px; text-shadow: 0 0 5px #ff003c; display: @(ViewData.ModelState.IsValid ? "none" : "block");">
+            <strong>SYSTEM WARNING: MISSING OR INVALID DATA</strong>
+        </div>
+
+        <input type="hidden" asp-for="OriginalSupplyId" value="@ViewBag.SupplyId" />
+
+        <input type="hidden" name="ItemName" value="@ViewBag.SupplyName" />
+
+        <div class="form-group">
+            <label asp-for="BodyLocation">BODY_LOCATION</label>
+            <input asp-for="BodyLocation" class="tron-input" autocomplete="off" placeholder="E.g., Left Arm" />
+            <span asp-validation-for="BodyLocation" style="color: #ff003c; text-shadow: 0 0 5px #ff003c; font-size: 0.9em; margin-top: 5px; display: block;"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="LotNumber">LOT_NUMBER</label>
+            <input asp-for="LotNumber" class="tron-input" autocomplete="off" />
+            <span asp-validation-for="LotNumber" style="color: #ff003c; text-shadow: 0 0 5px #ff003c; font-size: 0.9em; margin-top: 5px; display: block;"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="SerialNumber">SERIAL_NUMBER / TRANSMITTER_ID</label>
+            <input asp-for="SerialNumber" class="tron-input" autocomplete="off" />
+            <span asp-validation-for="SerialNumber" style="color: #ff003c; text-shadow: 0 0 5px #ff003c; font-size: 0.9em; margin-top: 5px; display: block;"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PairingNumber">PAIRING_CODE (If Applicable)</label>
+            <input asp-for="PairingNumber" class="tron-input" autocomplete="off" />
+            <span asp-validation-for="PairingNumber" style="color: #ff003c; text-shadow: 0 0 5px #ff003c; font-size: 0.9em; margin-top: 5px; display: block;"></span>
+        </div>
+
+        <button type="submit" class="tron-btn" style="margin-top: 15px;">INITIALIZE DEVICE</button>
+    </form>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</div>
